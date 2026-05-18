@@ -1,0 +1,1 @@
+ALTER TABLE `voices` ADD `preprocess_json` text;

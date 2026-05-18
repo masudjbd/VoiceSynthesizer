@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1777395148233,
+      "tag": "0000_yellow_goblin_queen",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1777395873182,
+      "tag": "0001_talented_moon_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1777397987841,
+      "tag": "0002_classy_silver_surfer",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1777579073613,
+      "tag": "0003_marvelous_calypso",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1779046625273,
+      "tag": "0004_flashy_archangel",
+      "breakpoints": true
+    }
+  ]
+}

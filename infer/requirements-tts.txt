@@ -1,0 +1,22 @@
+# Heavy ML dependencies for the real XTTS-v2 backend.
+# Install into a SEPARATE venv (e.g. infer/.venv-tts) on Python 3.10–3.13:
+#   python3.12 -m venv .venv-tts
+#   .venv-tts/bin/pip install -r requirements.txt -r requirements-tts.txt
+#
+# Then run with the new venv:
+#   COQUI_TOS_AGREED=1 SYNTH_BACKEND=xtts \
+#     .venv-tts/bin/uvicorn main:app --port 7860
+#
+# Verified working combo on macOS arm64 + Python 3.12 (April 2026):
+#   torch 2.7.1 · torchaudio 2.7.1 · transformers 4.57.x · coqui-tts 0.27.5
+# Notes:
+#   - torch and torchaudio MUST share a major.minor version
+#   - transformers must stay <5 (5.x removed isin_mps_friendly that coqui-tts uses)
+#   - first /synthesize call downloads ~2 GB of XTTS weights, ~15-60s
+
+torch>=2.7,<2.8
+torchaudio>=2.7,<2.8
+transformers>=4.46,<5
+coqui-tts>=0.27.0
+librosa>=0.11
+pyloudnorm>=0.1.1

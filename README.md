@@ -19,23 +19,34 @@ web/    Next.js 16 web app (TypeScript, Tailwind, drizzle + SQLite) — parallel
 
 The mobile app talks to the inference service directly over HTTP. The web app does the same, plus persists voices/clips in SQLite and runs an in-process job queue.
 
-## Quickstart (mobile)
+## Quickstart
+
+```bash
+git clone https://github.com/masudjbd/VoiceSynthesizer.git
+cd VoiceSynthesizer
+cp .env.example .env.local        # fill in any optional API keys
+./start.sh                        # boots infer (:7860) + web (:8899)
+```
+
+Then open <http://localhost:8899>.
+
+## Mobile (Expo)
 
 ```bash
 cd infer && SYNTH_BACKEND=stub .venv/bin/uvicorn main:app --port 7860 &
 cd ../mobile && npm install && npm start
 ```
 
-Scan the QR with Expo Go, or press `i` / `a` for iOS / Android simulator. Then open Settings in the app and point it at your Mac's LAN IP if you're on a physical device.
+Scan the QR with Expo Go, or press `i` / `a` for iOS / Android simulator. On a physical device, open Settings in the app and point it at your Mac's LAN IP.
 
-## First run
+## First run (step-by-step)
 
 ```bash
 # 1. Web app
 cd web
-pnpm install                # already done if you bootstrapped
-pnpm db:migrate && pnpm db:seed
+pnpm install
 cp .env.local.example .env.local
+pnpm db:migrate && pnpm db:seed
 pnpm dev                    # http://localhost:3000
 
 # 2. Inference service (in another terminal)
@@ -126,5 +137,5 @@ The voice detail page shows in-flight jobs with a Cancel button. On dev-server r
 
 ## License
 
-You. Your code, your voice.
-# VoiceSynthesizer
+MIT — see [LICENSE](LICENSE).
+

@@ -1,0 +1,18 @@
+# IndicF5 (AI4Bharat) — Bengali + 10 other Indic languages.
+#
+# Install into the SAME .venv-tts as XTTS — they share torch + transformers:
+#   .venv-tts/bin/pip install -r requirements-indic.txt
+#
+# IMPORTANT: ai4bharat/IndicF5 is a GATED Hugging Face model.
+#   1. Visit https://huggingface.co/ai4bharat/IndicF5 and accept the license.
+#   2. Create an access token: https://huggingface.co/settings/tokens
+#   3. Either run `huggingface-cli login` once, or export HF_TOKEN before
+#      starting the server:
+#        HF_TOKEN=hf_xxx COQUI_TOS_AGREED=1 SYNTH_BACKEND=xtts \
+#          .venv-tts/bin/uvicorn main:app --port 7860
+#
+# First /synthesize bn call downloads ~1.5 GB of weights, then runs.
+
+accelerate>=1.1
+sentencepiece>=0.2.0
+# torch + transformers + librosa + einops come from requirements-tts.txt

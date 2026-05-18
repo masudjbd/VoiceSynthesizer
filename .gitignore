@@ -1,0 +1,17 @@
+# env files with secrets — never commit
+.env
+.env.local
+.env.*.local
+*.env.local
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+
+# python caches that may slip out of subproject .gitignores
+__pycache__/
+*.pyc
